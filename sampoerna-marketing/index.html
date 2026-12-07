@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House of Sampoerna | Belanja &amp; Portal Admin</title>
+  <meta name="description" content="Pesan produk resmi Sampoerna Mild, Sampoerna Mild Menthol, A Splash Gala, A Splash Royal, dan A Splash Sunny atau masuk sebagai Admin untuk melihat hasil penjualan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <a href="#top" class="brand-lockup" id="brand-home-link" aria-label="Beranda House of Sampoerna">
+        <svg class="brand-crest" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M20 7 L25 17 L33 20 L25 23 L20 33 L15 23 L7 20 L15 17 Z" fill="none" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="20" cy="20" r="3" fill="currentColor" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">SAMPOERNA</span>
+          <span class="brand-est" id="header-mode-subtitle">SEJAK 1913 · SURABAYA</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="buyer-nav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="#shop">Belanja</a></li>
+          <li><a href="#heritage">Warisan</a></li>
+          <li><a href="#craft">Keahlian</a></li>
+          <li><a href="#portfolio">Portofolio</a></li>
+          <li><a href="#inquiry">Kemitraan</a></li>
+          <li><a href="#feedback">Kritik &amp; Saran</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cart-trigger-btn"
+          id="open-cart-btn"
+          command="show-modal"
+          commandfor="cart-dialog"
+          aria-label="Buka keranjang belanja"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span class="cart-btn-label">Keranjang</span>
+          <span class="cart-count-pill" id="header-cart-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="age-badge-btn"
+          id="open-health-modal"
+          command="show-modal"
+          commandfor="health-info-dialog"
+        >
+          Info 21+
+        </button>
+
+        <button
+          type="button"
+          class="mode-switch-btn"
+          id="switch-to-admin-btn"
+        >
+          Login Admin
+        </button>
+
+        <button
+          type="button"
+          class="mode-switch-btn"
+          id="switch-to-buyer-btn"
+          hidden
+        >
+          Mode Pembeli
+        </button>
+
+        <button
+          type="button"
+          class="age-badge-btn"
+          id="admin-logout-btn"
+          hidden
+        >
+          Keluar Admin
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          popovertarget="mobile-nav-drawer"
+          aria-label="Buka menu navigasi"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-nav-drawer" class="mobile-drawer" popover="auto" aria-label="Navigasi Seluler">
+    <div class="drawer-header">
+      <span class="drawer-title">SAMPOERNA · 1913</span>
+      <button type="button" class="drawer-close" popovertarget="mobile-nav-drawer" popovertargetaction="hide" aria-label="Tutup menu navigasi">
+        Tutup
+      </button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="#shop" data-drawer-link>Belanja Produk</a></li>
+      <li><a href="#heritage" data-drawer-link>Warisan</a></li>
+      <li><a href="#craft" data-drawer-link>Keahlian</a></li>
+      <li><a href="#portfolio" data-drawer-link>Portofolio</a></li>
+      <li><a href="#inquiry" data-drawer-link>Kemitraan</a></li>
+      <li><a href="#feedback" data-drawer-link>Kritik &amp; Saran</a></li>
+      <li><button type="button" class="drawer-mode-btn" id="drawer-admin-btn">Login Admin</button></li>
+    </ul>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <!-- ==================== BUYER STOREFRONT VIEW ==================== -->
+    <div id="buyer-view">
+      <!-- Hero Section -->
+      <section class="hero" id="top" aria-labelledby="main-heading">
+        <div class="hero-media-wrap">
+          <img
+            src="./assets/hero-heritage.jpg"
+            alt="Daun tembakau Nusantara yang dikeringkan di bawah sinar matahari, bunga cengkeh utuh, dan kotak kayu cedar dengan pencahayaan hangat"
+            class="hero-media"
+            fetchpriority="high"
+            width="1376"
+            height="768"
+          >
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-content container">
+          <p class="eyebrow">PT HM Sampoerna Tbk · Etalase Resmi 21+</p>
+          <h1 id="main-heading" tabindex="-1" class="hero-title">
+            Satu Abad Mahakarya <em>Kretek</em> Indonesia
+          </h1>
+          <p class="hero-lead">
+            Temukan dan pesan langsung varian resmi seri <strong>Sampoerna Mild</strong> dan <strong>A Splash</strong>—perpaduan tembakau pilihan Nusantara, cengkeh aromatik, dan presisi filter modern.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#shop" class="btn btn-primary">Belanja Sekarang</a>
+            <button type="button" class="btn btn-outline" id="hero-admin-btn">Portal Admin Penjualan</button>
+          </div>
+          <dl class="hero-metrics">
+            <div class="metric-item">
+              <dt>Koleksi Tersedia</dt>
+              <dd>5 Varian Resmi</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Didirikan</dt>
+              <dd>1913, Surabaya</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Khusus Dewasa</dt>
+              <dd>Verifikasi Usia 21+</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Katalog & Belanja Section -->
+      <section id="shop" class="section shop-section">
+        <div class="container">
+          <div class="shop-header-row scroll-reveal">
+            <div class="section-header shop-header">
+              <p class="eyebrow">Etalase Pemesanan Dewasa 21+</p>
+              <h2>Katalog Produk Tersedia</h2>
+              <p class="section-intro">
+                Pilih varian favorit Anda dari lini Sampoerna Mild dan A Splash, tambahkan ke keranjang, lalu selesaikan pemesanan melalui kasir daring.
+              </p>
+            </div>
+
+            <div class="shop-toolbar">
+              <div class="filter-group" role="group" aria-label="Filter lini produk">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua (5)</button>
+                <button type="button" class="filter-btn" data-filter="mild" aria-pressed="false">A Mild Series (2)</button>
+                <button type="button" class="filter-btn" data-filter="splash" aria-pressed="false">A Splash Series (3)</button>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline shop-cart-shortcut"
+                command="show-modal"
+                commandfor="cart-dialog"
+              >
+                Lihat Keranjang (<span id="shop-cart-count">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <ul class="product-grid" id="product-grid">
+            <!-- 1. Sampoerna Mild -->
+            <li class="product-card scroll-reveal" data-category="mild" data-product-id="sampoerna-mild">
+              <div class="product-visual tone-crimson">
+                <div class="studio-stage studio-stage-dark">
+                  <img
+                    src="./assets/sampoerna-mild.jpg"
+                    alt="Kemasan Sampoerna A Mild terbuka dengan batang rokok di atas meja kayu gelap"
+                    width="527"
+                    height="379"
+                    loading="lazy"
+                    class="product-photo product-photo-cover"
+                  >
+                </div>
+                <span class="product-badge">SKM LTLN · 16 Batang</span>
+              </div>
+              <div class="product-body">
+                <div class="product-heading">
+                  <h3>Sampoerna Mild</h3>
+                  <p class="product-price">Rp 35.000 <span class="price-unit">/ bungkus</span></p>
+                </div>
+                <p class="product-desc">
+                  Pelopor kretek rendah tar dan nikotin di Indonesia dengan tarikan ringan, halus, serta keseimbangan tembakau dan cengkeh khas Sampoerna.
+                </p>
+                <dl class="product-specs">
+                  <div><dt>Tar / Nikotin</dt><dd>14 mg / 1,0 mg</dd></div>
+                  <div><dt>Karakter</dt><dd>Halus &amp; Seimbang</dd></div>
+                </dl>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-primary add-to-cart-btn" data-add-id="sampoerna-mild">
+                    + Tambah ke Keranjang
+                  </button>
+                  <div class="card-qty-row" data-qty-row="sampoerna-mild" hidden>
+                    <button type="button" class="qty-step-btn" data-qty-dec="sampoerna-mild" aria-label="Kurangi jumlah Sampoerna Mild">−</button>
+                    <span class="qty-badge" data-qty-label="sampoerna-mild">0 di keranjang</span>
+                    <button type="button" class="qty-step-btn" data-qty-inc="sampoerna-mild" aria-label="Tambah jumlah Sampoerna Mild">+</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- 2. Sampoerna Mild Menthol -->
+            <li class="product-card scroll-reveal" data-category="mild" data-product-id="sampoerna-mild-menthol">
+              <div class="product-visual tone-menthol">
+                <div class="studio-stage studio-stage-light">
+                  <img
+                    src="./assets/sampoerna-mild-menthol.jpg"
+                    alt="Kemasan Sampoerna A Mild Menthol 16 batang"
+                    width="554"
+                    height="554"
+                    loading="lazy"
+                    class="product-photo product-photo-contain"
+                  >
+                </div>
+                <span class="product-badge">SKM LTLN Menthol · 16 Batang</span>
+              </div>
+              <div class="product-body">
+                <div class="product-heading">
+                  <h3>Sampoerna Mild Menthol</h3>
+                  <p class="product-price">Rp 36.000 <span class="price-unit">/ bungkus</span></p>
+                </div>
+                <p class="product-desc">
+                  Kelembutan racikan Sampoerna Mild berpadu dengan sensasi mentol dingin yang bersih dan menyegarkan di setiap tarikan.
+                </p>
+                <dl class="product-specs">
+                  <div><dt>Tar / Nikotin</dt><dd>14 mg / 1,0 mg</dd></div>
+                  <div><dt>Karakter</dt><dd>Sejuk Mentol &amp; Ringan</dd></div>
+                </dl>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-primary add-to-cart-btn" data-add-id="sampoerna-mild-menthol">
+                    + Tambah ke Keranjang
+                  </button>
+                  <div class="card-qty-row" data-qty-row="sampoerna-mild-menthol" hidden>
+                    <button type="button" class="qty-step-btn" data-qty-dec="sampoerna-mild-menthol" aria-label="Kurangi jumlah Sampoerna Mild Menthol">−</button>
+                    <span class="qty-badge" data-qty-label="sampoerna-mild-menthol">0 di keranjang</span>
+                    <button type="button" class="qty-step-btn" data-qty-inc="sampoerna-mild-menthol" aria-label="Tambah jumlah Sampoerna Mild Menthol">+</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- 3. A Splash Gala -->
+            <li class="product-card scroll-reveal" data-category="splash" data-product-id="a-splash-gala">
+              <div class="product-visual tone-gala">
+                <div class="studio-stage studio-stage-light">
+                  <img
+                    src="./assets/a-splash-gala.jpg"
+                    alt="Kemasan Sampoerna A Splash Gala 16 batang"
+                    width="387"
+                    height="516"
+                    loading="lazy"
+                    class="product-photo product-photo-contain"
+                  >
+                </div>
+                <span class="product-badge">A Splash Capsule · 16 Batang</span>
+              </div>
+              <div class="product-body">
+                <div class="product-heading">
+                  <h3>A Splash Gala</h3>
+                  <p class="product-price">Rp 34.000 <span class="price-unit">/ bungkus</span></p>
+                </div>
+                <p class="product-desc">
+                  Inovasi kapsul rasa dengan sentuhan apel segar dan mint renyah yang dapat diaktifkan kapan saja untuk karakter aroma buah yang hidup.
+                </p>
+                <dl class="product-specs">
+                  <div><dt>Format</dt><dd>Filter Kapsul Klik</dd></div>
+                  <div><dt>Aroma</dt><dd>Apel Segar &amp; Mint</dd></div>
+                </dl>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-primary add-to-cart-btn" data-add-id="a-splash-gala">
+                    + Tambah ke Keranjang
+                  </button>
+                  <div class="card-qty-row" data-qty-row="a-splash-gala" hidden>
+                    <button type="button" class="qty-step-btn" data-qty-dec="a-splash-gala" aria-label="Kurangi jumlah A Splash Gala">−</button>
+                    <span class="qty-badge" data-qty-label="a-splash-gala">0 di keranjang</span>
+                    <button type="button" class="qty-step-btn" data-qty-inc="a-splash-gala" aria-label="Tambah jumlah A Splash Gala">+</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- 4. A Splash Royal -->
+            <li class="product-card scroll-reveal" data-category="splash" data-product-id="a-splash-royal">
+              <div class="product-visual tone-royal">
+                <div class="studio-stage studio-stage-light">
+                  <img
+                    src="./assets/a-splash-royal.jpg"
+                    alt="Kemasan Sampoerna A Splash Royal 16 batang"
+                    width="387"
+                    height="516"
+                    loading="lazy"
+                    class="product-photo product-photo-contain"
+                  >
+                </div>
+                <span class="product-badge">A Splash Capsule · 16 Batang</span>
+              </div>
+              <div class="product-body">
+                <div class="product-heading">
+                  <h3>A Splash Royal</h3>
+                  <p class="product-price">Rp 34.000 <span class="price-unit">/ bungkus</span></p>
+                </div>
+                <p class="product-desc">
+                  Varian kapsul premium berpadu nuansa beri manis yang mendalam dan sensasi dingin elegan untuk pengalaman rasa yang berkelas.
+                </p>
+                <dl class="product-specs">
+                  <div><dt>Format</dt><dd>Filter Kapsul Klik</dd></div>
+                  <div><dt>Aroma</dt><dd>Beri Gelap &amp; Sejuk</dd></div>
+                </dl>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-primary add-to-cart-btn" data-add-id="a-splash-royal">
+                    + Tambah ke Keranjang
+                  </button>
+                  <div class="card-qty-row" data-qty-row="a-splash-royal" hidden>
+                    <button type="button" class="qty-step-btn" data-qty-dec="a-splash-royal" aria-label="Kurangi jumlah A Splash Royal">−</button>
+                    <span class="qty-badge" data-qty-label="a-splash-royal">0 di keranjang</span>
+                    <button type="button" class="qty-step-btn" data-qty-inc="a-splash-royal" aria-label="Tambah jumlah A Splash Royal">+</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- 5. A Splash Sunny -->
+            <li class="product-card scroll-reveal" data-category="splash" data-product-id="a-splash-sunny">
+              <div class="product-visual tone-sunny">
+                <div class="studio-stage studio-stage-light">
+                  <img
+                    src="./assets/a-splash-sunny.jpg"
+                    alt="Kemasan Sampoerna A Splash Sunny 16 batang"
+                    width="554"
+                    height="554"
+                    loading="lazy"
+                    class="product-photo product-photo-contain"
+                  >
+                </div>
+                <span class="product-badge">A Splash Capsule · 16 Batang</span>
+              </div>
+              <div class="product-body">
+                <div class="product-heading">
+                  <h3>A Splash Sunny</h3>
+                  <p class="product-price">Rp 34.000 <span class="price-unit">/ bungkus</span></p>
+                </div>
+                <p class="product-desc">
+                  Kombinasi kapsul rasa buah tropis cerah dan sitrus menyegarkan dengan tarikan halus khas kretek filter Sampoerna.
+                </p>
+                <dl class="product-specs">
+                  <div><dt>Format</dt><dd>Filter Kapsul Klik</dd></div>
+                  <div><dt>Aroma</dt><dd>Tropis &amp; Sitrus Segar</dd></div>
+                </dl>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-primary add-to-cart-btn" data-add-id="a-splash-sunny">
+                    + Tambah ke Keranjang
+                  </button>
+                  <div class="card-qty-row" data-qty-row="a-splash-sunny" hidden>
+                    <button type="button" class="qty-step-btn" data-qty-dec="a-splash-sunny" aria-label="Kurangi jumlah A Splash Sunny">−</button>
+                    <span class="qty-badge" data-qty-label="a-splash-sunny">0 di keranjang</span>
+                    <button type="button" class="qty-step-btn" data-qty-inc="a-splash-sunny" aria-label="Tambah jumlah A Splash Sunny">+</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Heritage Narrative -->
+      <section id="heritage" class="section heritage-section">
+        <div class="container">
+          <div class="section-header scroll-reveal">
+            <p class="eyebrow">Jejak Liem Seeng Tee</p>
+            <h2>Dari Bengkel Surabaya Menjadi Ikon Rumah Kretek Nusantara</h2>
+            <p class="section-intro">
+              Pada tahun 1913, sang pendiri Liem Seeng Tee mulai meracik sigaret kretek linting tangan dengan keteguhan pada kualitas daun dan keseimbangan rempah—melahirkan filosofi di balik warisan <strong>Sampoerna</strong>.
+            </p>
+          </div>
+
+          <ol class="timeline-grid">
+            <li class="timeline-card scroll-reveal">
+              <span class="timeline-year">1913</span>
+              <h3>Lintingan Pertama di Surabaya</h3>
+              <p>Sigaret Kretek Tangan (SKT) perdana hadir di Jawa Timur, bertumpu pada standar seleksi daun tembakau dan cengkeh terbaik.</p>
+            </li>
+            <li class="timeline-card scroll-reveal">
+              <span class="timeline-year">1932</span>
+              <h3>Kompleks Taman Sampoerna</h3>
+              <p>Produksi berkembang ke bangunan bersejarah tahun 1862 di Surabaya Lama, menyatukan bangsal linting dan standar pengolahan daun yang ketat.</p>
+            </li>
+            <li class="timeline-card scroll-reveal">
+              <span class="timeline-year">1989</span>
+              <h3>Inovasi Sampoerna A Mild</h3>
+              <p>Peluncuran <strong>Sampoerna A Mild</strong>, pelopor Sigaret Kretek Mesin rendah tar dan nikotin (LTLN) yang ringan dan modern.</p>
+            </li>
+            <li class="timeline-card scroll-reveal">
+              <span class="timeline-year">Kini</span>
+              <h3>Seri A Mild &amp; A Splash</h3>
+              <p>Hadir dengan ragam varian mulai dari Mild klasik, Mild Menthol, hingga seri kapsul A Splash Gala, Royal, dan Sunny.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Craftsmanship Pillars -->
+      <section id="craft" class="section craft-section">
+        <div class="container craft-layout">
+          <div class="craft-visual scroll-reveal">
+            <figure class="editorial-figure">
+              <img
+                src="./assets/craft-skt.jpg"
+                alt="Kretek berbalut pita sutra merah marun di samping penggiling cengkeh kuningan antik dan bunga cengkeh utuh"
+                width="1200"
+                height="896"
+                loading="lazy"
+              >
+              <figcaption>Perpaduan daun tembakau matang pilihan dengan cengkeh Nusantara giling halus serta standar filter presisi.</figcaption>
+            </figure>
+          </div>
+
+          <div class="craft-copy scroll-reveal">
+            <p class="eyebrow">Alkimia Rempah Nusantara</p>
+            <h2>Tiga Pilar Cita Rasa Khas Sampoerna</h2>
+            <p>
+              Setiap batang mencerminkan harmoni antara siklus panen daerah, minyak alami cengkeh, dan rekayasa filter berteknologi modern.
+            </p>
+
+            <section class="accordion-group" aria-label="Prinsip keahlian">
+              <details name="craft-pillars" open>
+                <summary><span class="summary-label">01 · Pengolahan Tembakau Nusantara</span></summary>
+                <div class="details-body">
+                  <p>Daun tembakau dari kawasan vulkanik subur di Jawa, Madura, dan Lombok dijemur serta diperam untuk melembutkan karakter dan memperkaya rasa alaminya.</p>
+                </div>
+              </details>
+              <details name="craft-pillars">
+                <summary><span class="summary-label">02 · Cengkeh Pilihan Berkualitas</span></summary>
+                <div class="details-body">
+                  <p>Bunga cengkeh aromatik dari Maluku dan Sulawesi dikeringkan, disortir berdasarkan kadar eugenolnya, dan dirajang halus demi aroma rempah khas kretek.</p>
+                </div>
+              </details>
+              <details name="craft-pillars">
+                <summary><span class="summary-label">03 · Teknologi Filter &amp; Kapsul Modern</span></summary>
+                <div class="details-body">
+                  <p>Ventilasi filter presisi pada seri Mild serta kapsul rasa pada seri A Splash menjaga tarikan tetap ringan dengan karakter aroma yang konsisten.</p>
+                </div>
+              </details>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Portfolio Tabs -->
+      <section id="portfolio" class="section portfolio-section">
+        <div class="container">
+          <div class="section-header scroll-reveal">
+            <p class="eyebrow">Profil Detail Lini Produk</p>
+            <h2>Eksplorasi Varian</h2>
+            <p class="section-intro">
+              Bandingkan profil rasa dan spesifikasi lengkap dari rangkaian produk yang tersedia di etalase kami.
+            </p>
+          </div>
+
+          <div class="tabs-shell" id="portfolio-tabs">
+            <div class="tablist-scroller">
+              <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Detail lini produk Sampoerna">
+                <button type="button" role="tab" id="tab-mild" aria-selected="true" focusgroupstart>Sampoerna Mild</button>
+                <button type="button" role="tab" id="tab-menthol" aria-selected="false">Mild Menthol</button>
+                <button type="button" role="tab" id="tab-gala" aria-selected="false">A Splash Gala</button>
+                <button type="button" role="tab" id="tab-royal" aria-selected="false">A Splash Royal</button>
+                <button type="button" role="tab" id="tab-sunny" aria-selected="false">A Splash Sunny</button>
+              </div>
+            </div>
+
+            <div class="tab-panels-stack">
+              <!-- Panel 1 -->
+              <div role="tabpanel" aria-labelledby="tab-mild" tabindex="0">
+                <article class="panel-card">
+                  <div class="panel-media panel-media-dark">
+                    <img
+                      src="./assets/sampoerna-mild.jpg"
+                      alt="Kemasan Sampoerna A Mild terbuka dengan batang rokok di atas kayu gelap"
+                      width="527"
+                      height="379"
+                      loading="lazy"
+                      class="panel-photo-cover"
+                    >
+                  </div>
+                  <div class="panel-body">
+                    <span class="panel-tag">SKM LTLN · Klasik Ramping</span>
+                    <h3>Sampoerna Mild</h3>
+                    <p>
+                      Ikon kretek filter rendah tar dan nikotin sejak 1989. Menggabungkan racikan tembakau dan cengkeh yang halus dengan filter berventilasi untuk sensasi bersih dan ringan.
+                    </p>
+                    <dl class="spec-grid">
+                      <div><dt>Harga</dt><dd>Rp 35.000 / bungkus</dd></div>
+                      <div><dt>Isi</dt><dd>16 Batang</dd></div>
+                      <div><dt>Tar / Nikotin</dt><dd>14 mg / 1,0 mg</dd></div>
+                      <div><dt>Karakter</dt><dd>Halus &amp; Seimbang</dd></div>
+                    </dl>
+                    <div class="panel-cta">
+                      <button type="button" class="btn btn-primary" data-add-id="sampoerna-mild">Beli Sampoerna Mild</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Panel 2 -->
+              <div role="tabpanel" aria-labelledby="tab-menthol" hidden="until-found">
+                <article class="panel-card">
+                  <div class="panel-media panel-media-studio tone-menthol">
+                    <img
+                      src="./assets/sampoerna-mild-menthol.jpg"
+                      alt="Kemasan Sampoerna A Mild Menthol 16 batang"
+                      width="554"
+                      height="554"
+                      loading="lazy"
+                      class="panel-photo-contain"
+                    >
+                  </div>
+                  <div class="panel-body">
+                    <span class="panel-tag">SKM LTLN · Mentol Segar</span>
+                    <h3>Sampoerna Mild Menthol</h3>
+                    <p>
+                      Menghadirkan kehalusan formula Sampoerna Mild yang diperkaya aroma mentol dingin yang konsisten sejak isapan pertama hingga akhir.
+                    </p>
+                    <dl class="spec-grid">
+                      <div><dt>Harga</dt><dd>Rp 36.000 / bungkus</dd></div>
+                      <div><dt>Isi</dt><dd>16 Batang</dd></div>
+                      <div><dt>Tar / Nikotin</dt><dd>14 mg / 1,0 mg</dd></div>
+                      <div><dt>Karakter</dt><dd>Dingin &amp; Segar</dd></div>
+                    </dl>
+                    <div class="panel-cta">
+                      <button type="button" class="btn btn-primary" data-add-id="sampoerna-mild-menthol">Beli Mild Menthol</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Panel 3 -->
+              <div role="tabpanel" aria-labelledby="tab-gala" hidden="until-found">
+                <article class="panel-card">
+                  <div class="panel-media panel-media-studio tone-gala">
+                    <img
+                      src="./assets/a-splash-gala.jpg"
+                      alt="Kemasan Sampoerna A Splash Gala 16 batang"
+                      width="387"
+                      height="516"
+                      loading="lazy"
+                      class="panel-photo-contain"
+                    >
+                  </div>
+                  <div class="panel-body">
+                    <span class="panel-tag">A Splash Series · Kapsul Apel &amp; Mint</span>
+                    <h3>A Splash Gala</h3>
+                    <p>
+                      Membawa karakter kretek mild yang dilengkapi kapsul klik bernuansa apel segar dan mint dingin yang renyah saat ditekan.
+                    </p>
+                    <dl class="spec-grid">
+                      <div><dt>Harga</dt><dd>Rp 34.000 / bungkus</dd></div>
+                      <div><dt>Isi</dt><dd>16 Batang</dd></div>
+                      <div><dt>Teknologi</dt><dd>Filter Kapsul Klik</dd></div>
+                      <div><dt>Karakter</dt><dd>Apel Segar &amp; Mint</dd></div>
+                    </dl>
+                    <div class="panel-cta">
+                      <button type="button" class="btn btn-primary" data-add-id="a-splash-gala">Beli A Splash Gala</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Panel 4 -->
+              <div role="tabpanel" aria-labelledby="tab-royal" hidden="until-found">
+                <article class="panel-card">
+                  <div class="panel-media panel-media-studio tone-royal">
+                    <img
+                      src="./assets/a-splash-royal.jpg"
+                      alt="Kemasan Sampoerna A Splash Royal 16 batang"
+                      width="387"
+                      height="516"
+                      loading="lazy"
+                      class="panel-photo-contain"
+                    >
+                  </div>
+                  <div class="panel-body">
+                    <span class="panel-tag">A Splash Series · Kapsul Beri Elegan</span>
+                    <h3>A Splash Royal</h3>
+                    <p>
+                      Dirancang dengan kapsul aroma beri gelap yang kaya serta sentuhan dingin berkelas, cocok bagi pencari rasa buah yang lembut namun tegas.
+                    </p>
+                    <dl class="spec-grid">
+                      <div><dt>Harga</dt><dd>Rp 34.000 / bungkus</dd></div>
+                      <div><dt>Isi</dt><dd>16 Batang</dd></div>
+                      <div><dt>Teknologi</dt><dd>Filter Kapsul Klik</dd></div>
+                      <div><dt>Karakter</dt><dd>Beri &amp; Dingin Elegan</dd></div>
+                    </dl>
+                    <div class="panel-cta">
+                      <button type="button" class="btn btn-primary" data-add-id="a-splash-royal">Beli A Splash Royal</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Panel 5 -->
+              <div role="tabpanel" aria-labelledby="tab-sunny" hidden="until-found">
+                <article class="panel-card">
+                  <div class="panel-media panel-media-studio tone-sunny">
+                    <img
+                      src="./assets/a-splash-sunny.jpg"
+                      alt="Kemasan Sampoerna A Splash Sunny 16 batang"
+                      width="554"
+                      height="554"
+                      loading="lazy"
+                      class="panel-photo-contain"
+                    >
+                  </div>
+                  <div class="panel-body">
+                    <span class="panel-tag">A Splash Series · Kapsul Tropis Cerah</span>
+                    <h3>A Splash Sunny</h3>
+                    <p>
+                      Menghadirkan perpaduan kesegaran buah tropis dan sitrus cerah lewat kapsul klik yang berpadu mulus dengan kelembutan tembakau pilihan.
+                    </p>
+                    <dl class="spec-grid">
+                      <div><dt>Harga</dt><dd>Rp 34.000 / bungkus</dd></div>
+                      <div><dt>Isi</dt><dd>16 Batang</dd></div>
+                      <div><dt>Teknologi</dt><dd>Filter Kapsul Klik</dd></div>
+                      <div><dt>Karakter</dt><dd>Tropis &amp; Sitrus</dd></div>
+                    </dl>
+                    <div class="panel-cta">
+                      <button type="button" class="btn btn-primary" data-add-id="a-splash-sunny">Beli A Splash Sunny</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trade & Retail Partner Inquiry Form -->
+      <section id="inquiry" class="section inquiry-section">
+        <div class="container inquiry-grid">
+          <div class="inquiry-intro scroll-reveal">
+            <p class="eyebrow">Mitra Grosir &amp; Ritel Resmi</p>
+            <h2>Pemesanan Jumlah Besar &amp; Kemitraan</h2>
+            <p>
+              Untuk pengadaan partai besar bagi toko berizin atau jaringan perhotelan, silakan ajukan permintaan kemitraan melalui formulir ini. Untuk pembelian satuan, gunakan keranjang belanja pada bagian katalog di atas.
+            </p>
+            <p class="form-disclaimer">
+              Catatan: Setiap pembelian dan pengajuan kemitraan langsung tercatat di Dasbor Admin pada situs yang sama.
+            </p>
+          </div>
+
+          <form class="inquiry-form scroll-reveal" id="trade-inquiry-form" aria-labelledby="inquiry-form-heading" novalidate>
+            <h3 id="inquiry-form-heading" class="visually-hidden">Formulir Kemitraan Grosir</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="partner-name">Nama Lengkap</label>
+                <span class="field-hint" id="name-hint">Perwakilan berusia 21 tahun ke atas.</span>
+                <input
+                  type="text"
+                  id="partner-name"
+                  name="name"
+                  autocomplete="name"
+                  aria-describedby="name-hint"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label for="partner-email">Email Bisnis</label>
+                <span class="field-hint" id="email-hint">Contoh: pengadaan@ritelnusantara.co.id</span>
+                <input
+                  type="email"
+                  id="partner-email"
+                  name="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  aria-describedby="email-hint"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="partner-company">Nama Perusahaan / Gerai Berizin</label>
+                <input
+                  type="text"
+                  id="partner-company"
+                  name="organization"
+                  autocomplete="organization"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label for="partner-city">Kota / Wilayah</label>
+                <input
+                  type="text"
+                  id="partner-city"
+                  name="city"
+                  autocomplete="address-level2"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="portfolio-interest">Fokus Produk Grosir</label>
+              <select id="portfolio-interest" name="portfolio">
+                <option value="sampoerna-mild">Sampoerna Mild</option>
+                <option value="sampoerna-mild-menthol">Sampoerna Mild Menthol</option>
+                <option value="a-splash-gala">A Splash Gala</option>
+                <option value="a-splash-royal">A Splash Royal</option>
+                <option value="a-splash-sunny">A Splash Sunny</option>
+                <option value="full-assortment">Seluruh Lini Produk (5 Varian)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="partner-notes">Detail Permintaan</label>
+              <span class="field-hint" id="notes-hint">Sertakan estimasi jumlah karton atau wilayah distribusi.</span>
+              <textarea
+                id="partner-notes"
+                name="notes"
+                rows="3"
+                aria-describedby="notes-hint"
+              ></textarea>
+            </div>
+
+            <div class="checkbox-field">
+              <input type="checkbox" id="confirm-adult-trade" name="confirmAdult" required>
+              <label for="confirm-adult-trade">
+                Saya menyatakan berusia minimal 21 tahun dan mewakili badan usaha berizin khusus konsumen dewasa.
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Kirim Permintaan Kemitraan</button>
+              <p class="form-status" id="form-status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Buyer Criticism & Suggestions (Kritik & Saran) -->
+      <section id="feedback" class="section feedback-section" aria-labelledby="feedback-heading">
+        <div class="container feedback-grid">
+          <div class="feedback-left scroll-reveal">
+            <p class="eyebrow">Suara Konsumen Dewasa 21+</p>
+            <h2 id="feedback-heading">Kritik &amp; Saran Pembeli</h2>
+            <p class="section-intro">
+              Masukan Anda membantu kami menyempurnakan kualitas produk Sampoerna Mild, lini A Splash, ketepatan pengiriman, serta pengalaman berbelanja di etalase ini.
+            </p>
+
+            <div class="feedback-wall">
+              <h3 class="feedback-wall-title">Masukan Pelanggan Terbaru</h3>
+              <ul id="buyer-feedback-list" class="buyer-feedback-list"></ul>
+            </div>
+          </div>
+
+          <form class="inquiry-form feedback-form scroll-reveal" id="buyer-feedback-form" method="post" aria-labelledby="feedback-form-heading" novalidate>
+            <h3 id="feedback-form-heading" class="feedback-form-heading">Kirim Kritik atau Saran</h3>
+
+            <div class="field">
+              <label for="feedback-name">Nama Anda <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="feedback-name"
+                name="feedbackName"
+                autocomplete="name"
+                enterkeyhint="next"
+                required
+              >
+            </div>
+
+            <fieldset class="checkout-fieldset">
+              <legend>Kategori Masukan</legend>
+              <div class="feedback-chip-grid">
+                <label class="radio-option" for="fb-cat-produk">
+                  <input type="radio" id="fb-cat-produk" name="feedbackCategory" value="Saran Produk" checked>
+                  <span>Saran Produk</span>
+                </label>
+                <label class="radio-option" for="fb-cat-layanan">
+                  <input type="radio" id="fb-cat-layanan" name="feedbackCategory" value="Pelayanan &amp; Pengiriman">
+                  <span>Pelayanan &amp; Pengiriman</span>
+                </label>
+                <label class="radio-option" for="fb-cat-kemasan">
+                  <input type="radio" id="fb-cat-kemasan" name="feedbackCategory" value="Kualitas Kemasan">
+                  <span>Kualitas Kemasan</span>
+                </label>
+                <label class="radio-option" for="fb-cat-umum">
+                  <input type="radio" id="fb-cat-umum" name="feedbackCategory" value="Kritik Umum">
+                  <span>Kritik Umum</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="checkout-fieldset">
+              <legend>Penilaian Pengalaman</legend>
+              <div class="rating-radio-row">
+                <label class="rating-pill" for="fb-rate-5">
+                  <input type="radio" id="fb-rate-5" name="feedbackRating" value="5" checked>
+                  <span>5 ★ Sangat Puas</span>
+                </label>
+                <label class="rating-pill" for="fb-rate-4">
+                  <input type="radio" id="fb-rate-4" name="feedbackRating" value="4">
+                  <span>4 ★ Puas</span>
+                </label>
+                <label class="rating-pill" for="fb-rate-3">
+                  <input type="radio" id="fb-rate-3" name="feedbackRating" value="3">
+                  <span>3 ★ Cukup</span>
+                </label>
+                <label class="rating-pill" for="fb-rate-2">
+                  <input type="radio" id="fb-rate-2" name="feedbackRating" value="2">
+                  <span>2 ★ Kurang</span>
+                </label>
+                <label class="rating-pill" for="fb-rate-1">
+                  <input type="radio" id="fb-rate-1" name="feedbackRating" value="1">
+                  <span>1 ★ Perlu Perbaikan</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="feedback-message">Isi Kritik atau Saran <span aria-hidden="true">*</span></label>
+              <span class="field-hint" id="feedback-msg-hint">Tuliskan saran varian rasa, kemasan, atau masukan layanan pengiriman.</span>
+              <textarea
+                id="feedback-message"
+                name="feedbackMessage"
+                rows="3"
+                aria-describedby="feedback-msg-hint"
+                enterkeyhint="done"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Kirim Kritik &amp; Saran</button>
+              <p class="form-status" id="feedback-status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== ADMIN PORTAL VIEW (SAME PAGE) ==================== -->
+    <div id="admin-view" class="admin-main" hidden>
+      <!-- Admin Login -->
+      <section id="admin-login-section" class="admin-login-section container" aria-labelledby="admin-login-heading">
+        <div class="admin-login-card">
+          <div class="admin-login-head">
+            <p class="eyebrow">Akses Pengelola Etalase</p>
+            <h1 id="admin-login-heading" tabindex="-1">Login Admin Sampoerna</h1>
+            <p class="section-intro">
+              Masuk untuk memantau ringkasan hasil penjualan, daftar pesanan terbaru dari pembeli, performa tiap varian, stok produk, dan permintaan kemitraan.
+            </p>
+          </div>
+
+          <form id="admin-login-form" class="admin-login-form" method="post" aria-labelledby="admin-login-heading" novalidate>
+            <div class="field">
+              <label for="admin-username">Username atau Email Admin <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="admin-username"
+                name="username"
+                autocomplete="username"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="admin-password">Kata Sandi <span aria-hidden="true">*</span></label>
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="admin-password"
+                  name="password"
+                  autocomplete="current-password"
+                  enterkeyhint="done"
+                  required
+                >
+                <button
+                  type="button"
+                  id="toggle-password-btn"
+                  class="password-toggle-btn"
+                  aria-pressed="false"
+                  aria-label="Tampilkan kata sandi"
+                >
+                  Lihat
+                </button>
+              </div>
+            </div>
+
+            <p class="form-status" id="login-status" aria-live="polite"></p>
+
+            <div class="admin-login-actions">
+              <button type="submit" class="btn btn-primary admin-submit-btn">Masuk ke Dasbor</button>
+              <button type="button" id="fill-demo-btn" class="btn btn-outline">Isi Akun Demo</button>
+            </div>
+          </form>
+
+          <aside class="demo-credentials-box" aria-label="Informasi kredensial demo">
+            <p><strong>Kredensial Demo Lokal:</strong></p>
+            <p>Username: <code>admin@sampoerna.id</code> (atau <code>admin</code>) · Kata Sandi: <code>sampoerna1913</code></p>
+            <p class="demo-note">Anda juga dapat beralih kembali ke <strong>Mode Pembeli</strong> kapan saja melalui tombol di bagian atas.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard -->
+      <section id="admin-dashboard-section" class="admin-dashboard-section container" aria-labelledby="dashboard-heading" hidden>
+        <div class="dashboard-topbar">
+          <div>
+            <p class="eyebrow">Ringkasan Performa &amp; Operasional</p>
+            <h1 id="dashboard-heading" tabindex="-1">Dasbor Hasil Penjualan</h1>
+            <p class="section-intro" id="dashboard-subtitle">
+              Setiap transaksi checkout pembeli di website ini otomatis memperbarui omzet, stok, dan tabel pesanan secara langsung.
+            </p>
+          </div>
+          <div class="dashboard-actions">
+            <button type="button" id="export-csv-btn" class="btn btn-primary">Unduh Laporan CSV</button>
+            <button type="button" id="reset-demo-data-btn" class="btn btn-outline">Reset Data Awal</button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <section aria-label="Ringkasan metrik penjualan">
+          <ul class="kpi-grid">
+            <li class="kpi-card">
+              <span class="kpi-label">Total Pendapatan</span>
+              <strong class="kpi-value" id="kpi-revenue">Rp 0</strong>
+              <span class="kpi-sub" id="kpi-revenue-sub">Termasuk ongkos kirim</span>
+            </li>
+            <li class="kpi-card">
+              <span class="kpi-label">Total Pesanan</span>
+              <strong class="kpi-value" id="kpi-orders">0</strong>
+              <span class="kpi-sub" id="kpi-orders-sub">0 pesanan aktif</span>
+            </li>
+            <li class="kpi-card">
+              <span class="kpi-label">Total Bungkus Terjual</span>
+              <strong class="kpi-value" id="kpi-units">0</strong>
+              <span class="kpi-sub" id="kpi-top-product">Terlaris: -</span>
+            </li>
+            <li class="kpi-card">
+              <span class="kpi-label">Rata-Rata Pesanan</span>
+              <strong class="kpi-value" id="kpi-aov">Rp 0</strong>
+              <span class="kpi-sub" id="kpi-inquiries-sub">0 permintaan kemitraan</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Analytics Grid: Sales per Product + Payment Breakdown -->
+        <div class="analytics-grid">
+          <section class="admin-panel" aria-labelledby="product-sales-heading">
+            <div class="panel-head">
+              <h2 id="product-sales-heading">Penjualan per Produk</h2>
+              <span class="panel-caption">5 Varian Resmi</span>
+            </div>
+            <ul class="sales-bars" id="product-sales-bars"></ul>
+          </section>
+
+          <section class="admin-panel" aria-labelledby="payment-breakdown-heading">
+            <div class="panel-head">
+              <h2 id="payment-breakdown-heading">Ringkasan Metode Pembayaran</h2>
+              <span class="panel-caption">Berdasarkan Pesanan</span>
+            </div>
+            <ul class="payment-summary-list" id="payment-summary-list"></ul>
+          </section>
+        </div>
+
+        <!-- Orders Management Table -->
+        <section class="admin-panel" aria-labelledby="orders-table-heading">
+          <div class="panel-head orders-head">
+            <div>
+              <h2 id="orders-table-heading">Daftar Pesanan Masuk</h2>
+              <p class="panel-caption">Pesanan hasil checkout pembeli muncul otomatis di baris teratas.</p>
+            </div>
+
+            <div class="orders-controls">
+              <search>
+                <form id="orders-search-form" class="search-form">
+                  <label for="orders-search-input" class="visually-hidden">Cari pesanan berdasarkan ID, nama, atau kota</label>
+                  <input
+                    type="search"
+                    id="orders-search-input"
+                    placeholder="Cari ID / nama / kota..."
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                  >
+                </form>
+              </search>
+              <div class="field-inline">
+                <label for="orders-status-filter" class="visually-hidden">Filter status pesanan</label>
+                <select id="orders-status-filter">
+                  <option value="all">Semua Status</option>
+                  <option value="Baru">Baru</option>
+                  <option value="Diproses">Diproses</option>
+                  <option value="Dikirim">Dikirim</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll-wrap">
+            <table class="admin-table">
+              <caption class="visually-hidden">Tabel riwayat dan status pesanan pelanggan House of Sampoerna</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID Pesanan</th>
+                  <th scope="col">Tanggal</th>
+                  <th scope="col">Pembeli &amp; Kota</th>
+                  <th scope="col">Produk</th>
+                  <th scope="col">Pembayaran</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body"></tbody>
+            </table>
+          </div>
+          <p id="orders-empty-note" class="table-empty-note" hidden>Tidak ada pesanan yang cocok dengan pencarian atau filter status saat ini.</p>
+        </section>
+
+        <!-- Inventory & Trade Inquiries Grid -->
+        <div class="analytics-grid">
+          <section class="admin-panel" aria-labelledby="inventory-heading">
+            <div class="panel-head">
+              <h2 id="inventory-heading">Stok &amp; Harga Produk</h2>
+              <span class="panel-caption">Tersinkron dengan Checkout</span>
+            </div>
+            <div class="table-scroll-wrap">
+              <table class="admin-table admin-table-compact">
+                <caption class="visually-hidden">Stok dan harga per varian produk Sampoerna</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Varian</th>
+                    <th scope="col">Harga</th>
+                    <th scope="col">Sisa Stok</th>
+                    <th scope="col">Tambah Stok</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel" aria-labelledby="inquiries-heading">
+            <div class="panel-head">
+              <h2 id="inquiries-heading">Permintaan Kemitraan Grosir</h2>
+              <span class="panel-caption">Dari Formulir Etalase</span>
+            </div>
+            <ul class="inquiries-list" id="inquiries-list"></ul>
+            <p id="inquiries-empty-note" class="table-empty-note" hidden>Belum ada permintaan kemitraan masuk.</p>
+          </section>
+        </div>
+
+        <!-- Buyer Feedback (Kritik & Saran) Panel in Admin -->
+        <section class="admin-panel" aria-labelledby="admin-feedback-list-heading">
+          <div class="panel-head">
+            <h2 id="admin-feedback-list-heading">Kritik &amp; Saran Pembeli</h2>
+            <span class="panel-caption" id="admin-feedback-count">0 masukan tercatat</span>
+          </div>
+          <ul class="inquiries-list" id="admin-feedback-list"></ul>
+          <p id="admin-feedback-empty" class="table-empty-note" hidden>Belum ada kritik atau saran dari pembeli.</p>
+        </section>
+
+        <p class="form-status admin-live-feedback" id="admin-feedback" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="health-warning-banner" role="note" aria-label="Peringatan Kesehatan Pemerintah">
+      <div class="container health-warning-inner">
+        <span class="warning-badge" aria-hidden="true">21+</span>
+        <p>
+          <strong>PERINGATAN:</strong> MEROKOK SEBABKAN KANKER MULUT &amp; TENGGOROKAN.
+          Dilarang menjual atau memberi kepada anak berusia di bawah 21 tahun dan perempuan hamil. Layanan Berhenti Merokok (0800-177-6565).
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="brand-name">SAMPOERNA · SEJAK 1913</p>
+        <p class="footer-copy">
+          Etalase pemesanan &amp; portal pengelola penjualan House of Sampoerna khusus konsumen dewasa 21+.
+        </p>
+      </div>
+      <nav aria-label="Navigasi Footer">
+        <ul class="footer-links">
+          <li><a href="#shop" data-footer-buyer-link>Belanja</a></li>
+          <li><a href="#heritage" data-footer-buyer-link>Warisan</a></li>
+          <li><a href="#craft" data-footer-buyer-link>Keahlian</a></li>
+          <li><a href="#portfolio" data-footer-buyer-link>Portofolio</a></li>
+          <li><a href="#feedback" data-footer-buyer-link>Kritik &amp; Saran</a></li>
+          <li><button type="button" class="footer-mode-btn" id="footer-switch-role-btn">Ganti Mode (Pembeli / Admin)</button></li>
+        </ul>
+      </nav>
+      <div class="footer-legal">
+        <p>© 2026 Etalase Sampoerna. Khusus konsumen dewasa 21+. Satu aplikasi terpadu untuk pembeli dan admin.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container (Persistent Top-Layer Popover Region) -->
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notifikasi Keranjang">
+    <div id="cart-toast" class="cart-toast" popover="manual" aria-live="polite">
+      <p id="cart-toast-text" class="cart-toast-text"></p>
+      <div class="cart-toast-actions">
+        <button type="button" class="toast-link-btn" command="show-modal" commandfor="cart-dialog">Buka Keranjang</button>
+        <button type="button" class="toast-close-btn" popovertarget="cart-toast" popovertargetaction="hide" aria-label="Tutup notifikasi">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart & Checkout Modal Dialog -->
+  <dialog id="cart-dialog" class="editorial-dialog cart-dialog" aria-labelledby="cart-dialog-title" closedby="any">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Kasir Resmi 21+</p>
+          <h1 id="cart-dialog-title">Keranjang &amp; Checkout</h1>
+        </div>
+        <button type="button" class="dialog-close-btn" command="close" commandfor="cart-dialog" aria-label="Tutup keranjang belanja">
+          Tutup
+        </button>
+      </div>
+
+      <!-- Empty Cart View -->
+      <div id="cart-empty-state" class="cart-empty-state">
+        <p>Keranjang belanja Anda masih kosong. Pilih varian Sampoerna Mild atau A Splash untuk mulai memesan.</p>
+        <button type="button" id="browse-catalog-btn" class="btn btn-primary">Lihat Katalog Produk</button>
+      </div>
+
+      <!-- Active Cart & Checkout Flow -->
+      <div id="cart-active-view" class="cart-active-view" hidden>
+        <section aria-label="Daftar item di keranjang">
+          <ul id="cart-items-list" class="cart-items-list"></ul>
+          <div class="cart-summary-box">
+            <div class="summary-line">
+              <span>Subtotal (<span id="cart-total-qty">0</span> bungkus)</span>
+              <span id="cart-subtotal">Rp 0</span>
+            </div>
+            <div class="summary-line">
+              <span>Ongkos Kirim (Gratis min. Rp 100.000)</span>
+              <span id="cart-shipping">Rp 15.000</span>
+            </div>
+            <div class="summary-line summary-total">
+              <span>Total Pembayaran</span>
+              <strong id="cart-grand-total">Rp 0</strong>
+            </div>
+          </div>
+        </section>
+
+        <form id="checkout-form" class="checkout-form" method="post" aria-labelledby="checkout-heading" novalidate>
+          <h2 id="checkout-heading" class="checkout-section-title">Detail Pengiriman &amp; Pembayaran</h2>
+
+          <fieldset class="checkout-fieldset">
+            <legend>Data Penerima (21+)</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="buyer-name">Nama Penerima <span aria-hidden="true">*</span></label>
+                <input type="text" id="buyer-name" name="buyerName" autocomplete="name" enterkeyhint="next" required>
+              </div>
+              <div class="field">
+                <label for="buyer-phone">Nomor WhatsApp / Telepon <span aria-hidden="true">*</span></label>
+                <span class="field-hint" id="buyer-phone-hint">Contoh: 081234567890</span>
+                <input type="tel" id="buyer-phone" name="buyerPhone" inputmode="tel" autocomplete="tel" enterkeyhint="next" aria-describedby="buyer-phone-hint" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="buyer-address">Alamat Lengkap Pengiriman <span aria-hidden="true">*</span></label>
+              <textarea id="buyer-address" name="buyerAddress" rows="2" autocomplete="street-address" enterkeyhint="next" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="buyer-city">Kota / Kecamatan <span aria-hidden="true">*</span></label>
+              <input type="text" id="buyer-city" name="buyerCity" autocomplete="address-level2" enterkeyhint="done" required>
+            </div>
+          </fieldset>
+
+          <fieldset class="checkout-fieldset">
+            <legend>Metode Pembayaran</legend>
+            <div class="radio-group">
+              <label class="radio-option" for="pay-qris">
+                <input type="radio" id="pay-qris" name="paymentMethod" value="QRIS Instan" checked>
+                <span>QRIS / Dompet Digital (GoPay, OVO, Dana)</span>
+              </label>
+              <label class="radio-option" for="pay-bank">
+                <input type="radio" id="pay-bank" name="paymentMethod" value="Transfer Bank Virtual Account">
+                <span>Transfer Bank Virtual Account (BCA / Mandiri / BRI)</span>
+              </label>
+              <label class="radio-option" for="pay-cod">
+                <input type="radio" id="pay-cod" name="paymentMethod" value="Bayar di Tempat (COD 21+)">
+                <span>Bayar di Tempat (COD — verifikasi KTP 21+ kurir)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="checkbox-field">
+            <input type="checkbox" id="confirm-buyer-age" name="confirmBuyerAge" required>
+            <label for="confirm-buyer-age">
+              Saya menyatakan berusia minimal 21 tahun dan bersedia menunjukkan kartu identitas resmi saat kurir menyerahkan paket.
+            </label>
+          </div>
+
+          <p class="form-status" id="checkout-status" aria-live="polite"></p>
+
+          <div class="dialog-actions checkout-actions">
+            <button type="submit" id="place-order-btn" class="btn btn-primary">
+              Buat Pesanan · Rp 0
+            </button>
+            <button type="button" id="clear-cart-btn" class="btn btn-outline">
+              Kosongkan Keranjang
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Order Receipt View -->
+      <div id="order-receipt-view" class="order-receipt-view" hidden>
+        <div class="receipt-banner">
+          <span class="panel-tag">Pesanan Berhasil &amp; Tersinkron</span>
+          <h2 id="receipt-heading" tabindex="-1">Terima Kasih, Pesanan Anda Tercatat</h2>
+          <p id="receipt-subtitle" class="dialog-copy"></p>
+        </div>
+        <dl class="receipt-meta" id="receipt-meta"></dl>
+        <ul class="receipt-items" id="receipt-items"></ul>
+        <div class="dialog-actions">
+          <button type="button" id="receipt-to-admin-btn" class="btn btn-primary">Lihat di Dasbor Admin</button>
+          <button type="button" id="new-order-btn" class="btn btn-outline">Kembali Belanja</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Order Detail Modal Dialog (for Admin Table) -->
+  <dialog id="order-detail-dialog" class="editorial-dialog" aria-labelledby="order-detail-title" closedby="any">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Rincian Pesanan Pelanggan</p>
+          <h1 id="order-detail-title">Detail Pesanan</h1>
+        </div>
+        <button type="button" class="dialog-close-btn" command="close" commandfor="order-detail-dialog" aria-label="Tutup rincian pesanan">
+          Tutup
+        </button>
+      </div>
+      <dl class="receipt-meta" id="detail-meta"></dl>
+      <ul class="receipt-items" id="detail-items"></ul>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" value="close" class="btn btn-primary" autofocus>Tutup Rincian</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Initial Entry Portal Modal: Choose Buyer (21+) or Admin Login -->
+  <dialog id="entry-portal-dialog" class="editorial-dialog entry-portal-dialog" aria-labelledby="entry-portal-title" closedby="none">
+    <div class="dialog-frame">
+      <p class="eyebrow">Selamat Datang · House of Sampoerna</p>
+      <h1 id="entry-portal-title">Pilih Akses Anda</h1>
+      <p class="dialog-copy">
+        Silakan pilih apakah Anda ingin masuk sebagai <strong>Pembeli (21+)</strong> untuk memesan produk Sampoerna, atau melakukan <strong>Login Admin</strong> untuk memantau hasil penjualan secara langsung.
+      </p>
+
+      <div class="entry-role-cards">
+        <div class="entry-role-option">
+          <h2>Pembeli (Usia 21+)</h2>
+          <p>Jelajahi varian Sampoerna Mild &amp; A Splash, masukkan ke keranjang, dan lakukan pemesanan.</p>
+          <form method="dialog">
+            <button type="submit" value="buyer" class="btn btn-primary entry-role-btn" autofocus>
+              Masuk sebagai Pembeli (21+)
+            </button>
+          </form>
+        </div>
+
+        <div class="entry-role-option">
+          <h2>Pengelola / Admin</h2>
+          <p>Masuk ke halaman login admin untuk melihat omzet, jumlah terjual, pesanan masuk, dan stok.</p>
+          <form method="dialog">
+            <button type="submit" value="admin" class="btn btn-outline entry-role-btn">
+              Login sebagai Admin
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <p class="dialog-warning" id="entry-exit-message" aria-live="polite">
+        Akses etalase pembeli dibatasi khusus dewasa berusia 21 tahun ke atas. Silakan tutup tab ini jika Anda belum memenuhi syarat usia.
+      </p>
+
+      <div class="entry-underage-row">
+        <button type="button" id="age-deny-btn" class="entry-underage-btn">
+          Saya Di Bawah 21 Tahun
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Health & Responsible Marketing Notice Dialog -->
+  <dialog id="health-info-dialog" class="editorial-dialog" aria-labelledby="health-dialog-title" closedby="any">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <p class="eyebrow">Pemberitahuan Konsumen</p>
+        <button type="button" class="dialog-close-btn" command="close" commandfor="health-info-dialog" aria-label="Tutup pemberitahuan">
+          Tutup
+        </button>
+      </div>
+      <h1 id="health-dialog-title">Pemasaran Bertanggung Jawab &amp; Informasi Kesehatan</h1>
+      <p class="dialog-copy">
+        Produk tembakau dan kretek mengandung nikotin yang menyebabkan ketergantungan serta membawa risiko kesehatan serius termasuk gangguan pernapasan dan kardiovaskular.
+      </p>
+      <ul class="dialog-list">
+        <li>Ditujukan khusus bagi perokok dewasa berusia 21 tahun ke atas.</li>
+        <li>Sistem checkout dan dasbor admin berjalan terpadu dalam satu halaman web.</li>
+        <li>Layanan Berhenti Merokok Kementerian Kesehatan RI: <strong>0800-177-6565</strong>.</li>
+      </ul>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" value="acknowledge" class="btn btn-primary" autofocus>
+          Mengerti
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
